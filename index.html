@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EN‑32A Organization Hierarchy</title>
+
+<style>
+:root {
+    --primary: #1f3a5f;
+    --secondary: #4a90e2;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --accent: #e9f2fb;
+    --gold: linear-gradient(135deg, #f9d423, #f4b400);
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    padding: 24px;
+}
+
+/* ===== HEADER ===== */
+.header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+.logo img { height: 35px; }
+
+.emp-count-card {
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: var(--primary);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    min-width: 160px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.emp-count-card .count {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+h1 { margin: 0; color: var(--primary); }
+
+.manager {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 18px;
+    border-radius: 30px;
+    background: var(--gold);
+    font-weight: 700;
+}
+
+/* ===== FORM ===== */
+.form-box {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 25px auto;
+    max-width: 1200px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+input, select {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.submit-row {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.submit-btn {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 30px;
+    cursor: pointer;
+}
+
+/* ===== TEAMS ===== */
+.teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.team-box {
+    background: var(--card);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.team-title {
+    background: var(--primary);
+    color: rgba(15, 1, 1, 0.918);
+    padding: 8px;
+    border-radius: 6px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.team-title-cooling {
+    background: #a6cbef;
+}
+
+.team-title-exhaust {
+    background: #e1d8ce;
+}
+
+.team-title-intake {
+    background: #efd9d9;
+}
+
+.team-title-mounting {
+    background: #efedf0;
+}
+
+.team-logo {
+    width: 24px;
+    height: 24px;
+    font-size: 20px;
+}
+
+.level {
+    border-left: 4px solid var(--secondary);
+    padding-left: 10px;
+}
+
+.designation {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.person {
+    background: var(--accent);
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 8px;
+}
+
+.gl-highlight {
+    background: var(--gold);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.tl-highlight {
+    background: #ececed;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ===== PHOTO STYLES ===== */
+.emp-photo {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    border: 2px solid var(--secondary);
+    display: block;
+}
+
+.no-photo {
+    width: 70px;
+    height: 70px;
+    background: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    color: #999;
+    font-size: 24px;
+    border: 2px dashed #ccc;
+}
+
+.photo-btn {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    background: #17a2b8;
+    color: white;
+    margin-right: 6px;
+    margin-bottom: 6px;
+}
+
+.photo-input-container {
+    display: none;
+    margin: 10px 0;
+    padding: 10px;
+    background: #f0f0f0;
+    border-radius: 6px;
+}
+
+.photo-input-container input[type="file"] {
+    margin-right: 8px;
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--primary);
+    margin-top: 6px;
+}
+
+.project-details {
+    display: none;
+    background: #fff;
+    border: 1px dashed #cfd8e3;
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.project-row {
+    margin-bottom: 8px;
+}
+
+.edit-btn, .delete-btn {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    margin-right: 6px;
+}
+.edit-btn { background: #f0ad4e; color: white; }
+.delete-btn { background: #d9534f; color: white; }
+
+/* ===== MODAL ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: var(--card);
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+}
+
+.close-btn:hover { color: #000; }
+
+.modal-form {
+    display: grid;
+    gap: 12px;
+}
+
+.modal-form input, .modal-form select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.modal-footer {
+    margin-top: 20px;
+    text-align: right;
+    gap: 10px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.modal-footer button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.save-btn {
+    background: var(--secondary);
+    color: white;
+}
+
+.cancel-btn {
+    background: #999;
+    color: white;
+}
+
+/* ===== EXPORT BUTTON ===== */
+.export-btn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: var(--secondary);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.export-btn:hover {
+    background: #3a7bc8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <button class="export-btn" onclick="exportToExcel()">📥 Export Excel</button>
+    <h1>Organization Chart FY'26-27: EN‑32A</h1>
+    <div class="manager">⭐ Reporting Manager: Mr. Aditya Kumar Nanda</div>
+
+    <div class="emp-count-card">
+        <div class="count" id="empCount">0</div>
+        <div class="label">Total Employees</div>
+    </div>
+</div>
+
+<div class="form-box">
+    <div class="form-grid">
+        <input id="name" placeholder="Employee Name">
+        <select id="designation">
+            <option value="">Designation</option>
+            <option>AGM</option>
+            <option>SMGR</option>
+            <option>MGR</option>
+            <option>DM</option>
+            <option>AM</option>
+        </select>
+        <select id="team">
+            <option value="">Team</option>
+            <option>Cooling</option>
+            <option>Exhaust</option>
+            <option>Intake</option>
+            <option>Mounting</option>
+        </select>
+        <input id="project" placeholder="Project Name">
+        <input id="role" placeholder="Project Role">
+        <input id="duration" placeholder="Project Duration">
+        <input id="photo" type="file" accept="image/*" placeholder="Upload Photo">
+    </div>
+
+    <div class="submit-row">
+        <button class="submit-btn" onclick="addEmployee()">Submit</button>
+    </div>
+</div>
+
+<div class="teams" id="teams"></div>
+
+<!-- Edit Modal -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span>Edit Employee</span>
+            <button class="close-btn" onclick="closeEditModal()">&times;</button>
+        </div>
+        <div class="modal-form">
+            <input id="editName" placeholder="Employee Name">
+            <select id="editDesignation">
+                <option value="">Designation</option>
+                <option>AGM</option>
+                <option>SMGR</option>
+                <option>MGR</option>
+                <option>DM</option>
+                <option>AM</option>
+            </select>
+            <select id="editTeam">
+                <option value="">Team</option>
+                <option>Cooling</option>
+                <option>Exhaust</option>
+                <option>Intake</option>
+                <option>Mounting</option>
+            </select>
+            <input id="editProject" placeholder="Project Name">
+            <input id="editRole" placeholder="Project Role">
+            <input id="editDuration" placeholder="Project Duration">
+            <input id="editPhoto" type="file" accept="image/*" placeholder="Upload Photo">
+        </div>
+        <div class="modal-footer">
+            <button class="cancel-btn" onclick="closeEditModal()">Cancel</button>
+            <button class="save-btn" onclick="saveEditEmployee()">Save</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const hierarchy = ["AGM","SMGR","MGR","DM","AM"];
+const STORAGE_KEY = "EN32A_EMPLOYEES";
+
+// Default employee data - will be used on first load
+const DEFAULT_EMPLOYEES = [
+  {
+    id: 1,
+    name: "Aditya Kumar Nanda",
+    designation: "AGM",
+    team: "Cooling",
+    project: "EN-32A Project",
+    role: "Project Director",
+    duration: "2023-2026",
+    photo: "",
+    isDeleted: false
+  },
+  {
+    id: 2,
+    name: "Rajesh Kumar Singh",
+    designation: "SMGR",
+    team: "Cooling",
+    project: "Cooling System Optimization",
+    role: "Senior Manager",
+    duration: "2023-2026",
+    photo: "",
+    isDeleted: false
+  },
+  {
+    id: 3,
+    name: "Priya Sharma",
+    designation: "MGR",
+    team: "Exhaust",
+    project: "Exhaust Design",
+    role: "Manager",
+    duration: "2024-2026",
+    photo: "",
+    isDeleted: false
+  },
+  {
+    id: 4,
+    name: "Vikram Patel",
+    designation: "MGR",
+    team: "Intake",
+    project: "Intake Flow Analysis",
+    role: "Manager",
+    duration: "2024-2026",
+    photo: "",
+    isDeleted: false
+  },
+  {
+    id: 5,
+    name: "Neha Gupta",
+    designation: "DM",
+    team: "Mounting",
+    project: "Structural Design",
+    role: "Deputy Manager",
+    duration: "2023-2026",
+    photo: "",
+    isDeleted: false
+  },
+  {
+    id: 6,
+    name: "Amit Verma",
+    designation: "AM",
+    team: "Cooling",
+    project: "Thermal Analysis",
+    role: "Assistant Manager",
+    duration: "2024-2026",
+    photo: "",
+    isDeleted: false
+  }
+];
+
+let employees = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_EMPLOYEES;
+let currentEditId = null;
+
+function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(employees));
+}
+
+function updateEmployeeCount() {
+    const activeEmployees = employees.filter(e => !e.isDeleted).length;
+    empCount.innerText = activeEmployees;
+}
+
+function openEditModal(id) {
+    const employee = employees.find(e => e.id === id);
+    if (!employee) return;
+
+    currentEditId = id;
+    document.getElementById("editName").value = employee.name;
+    document.getElementById("editDesignation").value = employee.designation;
+    document.getElementById("editTeam").value = employee.team;
+    document.getElementById("editProject").value = employee.project || "";
+    document.getElementById("editRole").value = employee.role || "";
+    document.getElementById("editDuration").value = employee.duration || "";
+    document.getElementById("editPhoto").value = "";
+
+    document.getElementById("editModal").style.display = "block";
+}
+
+function closeEditModal() {
+    document.getElementById("editModal").style.display = "none";
+    currentEditId = null;
+}
+
+function saveEditEmployee() {
+    if (!currentEditId) return;
+
+    const name = document.getElementById("editName").value.trim();
+    const designation = document.getElementById("editDesignation").value;
+    const team = document.getElementById("editTeam").value;
+    const project = document.getElementById("editProject").value.trim();
+    const role = document.getElementById("editRole").value.trim();
+    const duration = document.getElementById("editDuration").value.trim();
+    const photoInput = document.getElementById("editPhoto");
+
+    if (!name) {
+        alert("Please enter employee name (mandatory field)");
+        return;
+    }
+
+    const index = employees.findIndex(e => e.id === currentEditId);
+    if (index !== -1) {
+        const photoData = photoInput.files && photoInput.files[0] ? null : employees[index].photo;
+        
+        if (photoInput.files && photoInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                employees[index] = {
+                    id: currentEditId,
+                    name,
+                    designation,
+                    team,
+                    project,
+                    role,
+                    duration,
+                    photo: e.target.result
+                };
+                saveData();
+                closeEditModal();
+                render();
+            };
+            reader.readAsDataURL(photoInput.files[0]);
+        } else {
+            employees[index] = {
+                id: currentEditId,
+                name,
+                designation,
+                team,
+                project,
+                role,
+                duration,
+                photo: photoData
+            };
+            saveData();
+            closeEditModal();
+            render();
+        }
+    }
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById("editModal");
+    if (event.target === modal) {
+        closeEditModal();
+    }
+}
+
+function exportToExcel() {
+    try {
+        if (typeof XLSX === 'undefined') {
+            alert('Excel library is loading. Please wait a moment and try again.');
+            return;
+        }
+        
+        const workbook = XLSX.utils.book_new();
+        
+        // Prepare data for Excel - only active employees
+        const activeEmployees = employees.filter(e => !e.isDeleted);
+        const data = [];
+        data.push(['Organization Chart: EN-32A']);
+        data.push(['Reporting Manager: Mr. Aditya Kumar Nanda']);
+        data.push(['Total Employees: ' + activeEmployees.length]);
+        data.push([]);
+        
+        // Add employee data
+        data.push(['Name', 'Designation', 'Team', 'Project Name', 'Project Role', 'Project Duration']);
+        
+        activeEmployees.forEach(emp => {
+            data.push([
+                emp.name,
+                emp.designation,
+                emp.team,
+                emp.project || '',
+                emp.role || '',
+                emp.duration || ''
+            ]);
+        });
+        
+        const worksheet = XLSX.utils.aoa_to_sheet(data);
+        worksheet['!cols'] = [
+            {wch: 20},  // Name
+            {wch: 15},  // Designation
+            {wch: 15},  // Team
+            {wch: 25},  // Project Name
+            {wch: 20},  // Project Role
+            {wch: 20}   // Project Duration
+        ];
+        
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Organization Chart');
+        XLSX.writeFile(workbook, 'EN-32A_Organization_Chart.xlsx');
+        alert('Excel file downloaded successfully!');
+    } catch (error) {
+        alert('Error exporting to Excel: ' + error.message);
+        console.error('Export error:', error);
+    }
+}
+
+function togglePhotoInput(id) {
+    const photoInputDiv = document.getElementById("photo-input-" + id);
+    photoInputDiv.style.display = photoInputDiv.style.display === "block" ? "none" : "block";
+}
+
+function updatePhoto(id) {
+    const fileInput = document.getElementById("file-" + id);
+    if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const employee = employees.find(emp => emp.id === id);
+            if (employee) {
+                employee.photo = e.target.result;
+                saveData();
+                render();
+            }
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+    }
+}
+
+function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(employees));
+}
+
+
+
+function addEmployee() {
+    const name = document.getElementById("name").value.trim();
+    const designation = document.getElementById("designation").value;
+    const team = document.getElementById("team").value;
+    const project = document.getElementById("project").value.trim();
+    const role = document.getElementById("role").value.trim();
+    const duration = document.getElementById("duration").value.trim();
+    const photoInput = document.getElementById("photo");
+
+    if (!name) {
+        alert("Please enter employee name (mandatory field)");
+        return;
+    }
+
+    let photoData = "";
+    if (photoInput.files && photoInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = async function(e) {
+            photoData = e.target.result;
+            await submitEmployee(name, designation, team, project, role, duration, photoData);
+        };
+        reader.readAsDataURL(photoInput.files[0]);
+    } else {
+        submitEmployee(name, designation, team, project, role, duration, "");
+    }
+}
+
+function submitEmployee(name, designation, team, project, role, duration, photo) {
+    try {
+        // Check if employee with this name already exists
+        const existingEmployee = employees.find(e => e.name.toLowerCase() === name.toLowerCase());
+        
+        if (existingEmployee && existingEmployee.isDeleted) {
+            // Restore deleted employee
+            existingEmployee.isDeleted = false;
+            existingEmployee.designation = designation || existingEmployee.designation;
+            existingEmployee.team = team || existingEmployee.team;
+            existingEmployee.project = project || '';
+            existingEmployee.role = role || '';
+            existingEmployee.duration = duration || '';
+            if (photo) existingEmployee.photo = photo;
+            alert(`Welcome back! ${name} has been restored.`);
+        } else if (!existingEmployee) {
+            // Add new employee
+            const newId = employees.length > 0 ? Math.max(...employees.map(e => e.id)) + 1 : 1;
+            employees.push({
+                id: newId,
+                name,
+                designation: designation || '',
+                team: team || '',
+                project: project || '',
+                role: role || '',
+                duration: duration || '',
+                photo: photo || '',
+                isDeleted: false
+            });
+            alert('Employee added successfully!');
+        } else {
+            alert('Employee with this name already exists!');
+            return;
+        }
+        
+        saveData();
+        render();
+        document.querySelectorAll("input").forEach(i => i.value = "");
+    } catch (error) {
+        alert('Error: ' + error.message);
+    }
+}
+
+function toggleProject(id) {
+    const el = document.getElementById("project-" + id);
+    el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function deleteEmployee(id) {
+    if (!confirm("Delete this employee?")) return;
+    const employee = employees.find(e => e.id === id);
+    if (employee) {
+        employee.isDeleted = true;
+        employee.deletedDate = new Date().toISOString();
+        saveData();
+        render();
+        alert(`Employee ${employee.name} has been deleted.`);
+    }
+}
+
+function verifyPassword(action, id) {
+    const password = prompt(`Enter password to ${action} employee:`);
+    if (password === null) return;
+    
+    if (password === "EN32A") {
+        if (action === "delete") {
+            deleteEmployee(id);
+        } else if (action === "edit") {
+            openEditModal(id);
+        }
+    } else {
+        alert("Invalid password! Access denied.");
+    }
+}
+
+function render() {
+    teams.innerHTML = "";
+    updateEmployeeCount();
+
+    ["Cooling","Exhaust","Intake","Mounting"].forEach(team => {
+        const box = document.createElement("div");
+        box.className = "team-box";
+        let teamLogo = "";
+        if (team === "Cooling") {
+            teamLogo = "<span class='team-logo'>❄️</span>";
+        } else if (team === "Exhaust") {
+            teamLogo = "<span class='team-logo'>📯</span>";
+        } else if (team === "Intake") {
+            teamLogo = "<span class='team-logo'>🔧</span>";
+        } else if (team === "Mounting") {
+            teamLogo = "<span class='team-logo'>🔩</span>";
+        }
+        box.innerHTML = `<div class="team-title team-title-${team.toLowerCase()}">${teamLogo}${team}</div>`;
+
+        hierarchy.forEach(level => {
+            const l = document.createElement("div");
+            l.className = "level";
+            l.innerHTML = `<div class="designation">${level}</div>`;
+
+            employees.filter(e => e.team === team && e.designation === level && !e.isDeleted)
+                .forEach(e => {
+                    const isGL = e.role && e.role.toUpperCase().includes('GL');
+                    const isTL = e.role && e.role.toUpperCase().includes('TL');
+                    let nameDisplay = `<strong>${e.name}</strong>`;
+                    if (isGL) {
+                        nameDisplay = `<strong class="gl-highlight">${e.name}</strong>`;
+                    } else if (isTL) {
+                        nameDisplay = `<strong class="tl-highlight">${e.name}</strong>`;
+                    }
+                    const photoDisplay = e.photo ? `<img src="${e.photo}" class="emp-photo">` : `<div class="no-photo">📷</div>`;
+                    l.innerHTML += `
+                    <div class="person">
+                        ${photoDisplay}
+                        ${nameDisplay}<br>
+                        <button class="photo-btn" onclick="togglePhotoInput(${e.id})">📸 Upload Photo</button>
+                        <div class="photo-input-container" id="photo-input-${e.id}">
+                            <input type="file" accept="image/*" id="file-${e.id}" onchange="updatePhoto(${e.id})">
+                        </div>
+
+                        <button class="toggle-btn" onclick="toggleProject(${e.id})">
+                            ▶ Project Details
+                        </button>
+
+                        <div class="project-details" id="project-${e.id}">
+                            <div class="project-row">
+                                <b>Project Name:</b><br>${e.project || "N/A"}
+                            </div>
+                            <div class="project-row">
+                                <b>Project Role:</b><br>${e.role || "N/A"}
+                            </div>
+                            <div class="project-row">
+                                <b>Project Duration:</b><br>${e.duration || "N/A"}
+                            </div>
+                        </div>
+
+                        <button class="edit-btn" onclick="verifyPassword('edit', ${e.id})">Edit</button>
+                        <button class="delete-btn" onclick="verifyPassword('delete', ${e.id})">Delete</button>
+                    </div>`;
+                });
+
+            box.appendChild(l);
+        });
+
+        teams.appendChild(box);
+    });
+}
+
+render();
+</script>
+
+</body>
+</html>
